@@ -4,10 +4,10 @@ Below are some of the things that motivated us to create this tool.
 provided what we needed were commercial, the lack of a free alternative drove us to set out and create our own.
 - With the rise of many client side and middleware technologies providing features that cut across different database
   systems and applications e.g. connection pooling, caching, load balancing, failover, connection timeout, transaction
-  isolation, using secret managers to store database credentials, user access management etc. There is a growing list of
-  aspects you need to duplicate via configuration and installation that is decentralized, we strongly believe tools like 
-  Flona are stepping up to provide a rather centralized approach that is database agnostic, could be for a single team, 
-  department, or an entire organization.
+  isolation, using secret managers to store database credentials, user access management etc., there is a growing list 
+  of aspects you need to duplicate via configuration and installation that is decentralized, we strongly believe tools  
+  like Flona are stepping up to provide a rather centralized approach that is database agnostic, could be for a single 
+  team, department, or an entire organization.
 - Also, with the rise of managed databases in the cloud, containerization, these features and those to come, bring or 
 will bring even more value. We want to believe that in the near future cloud service providers will charge clients even 
 more based on open connections and how much they are used over time therefore, features like a shared connection pool, 

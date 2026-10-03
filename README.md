@@ -2,32 +2,34 @@
 
 ## Table Of Contents
 1. [Overview](#overview)
-2. [Motivation](motivation/README.md)
-3. [Features Overview](#features-overview)
-4. [Getting Started](#getting-started)
+2. [Why Flona? (Value Proposition)](#why-flona-value-proposition)
+3. [Comparison Matrix](#comparison-matrix)
+4. [Motivation](motivation/README.md)
+5. [Features Overview](#features-overview)
+6. [Getting Started](#getting-started)
    1. [Server Installation](#server-installation)
       1. [Manual (With Example)](#manual)
-      2. [With Docker (Coming Soon)](#with-docker)
+      2. [With Docker](#with-docker)
    2. [Client Setup](#client-setup)
-5. [Proxy Implementations](#proxy-implementations)
+7. [Proxy Implementations](#proxy-implementations)
    1. [Proxy Overview](#proxy-overview)
    2. [Remote](#remote-proxy)
    3. [File](#file-proxy)
-6. [Features](#features)
+8. [Features](#features)
    1. [Connection Pooling](#connection-pooling)
    2. [Dynamic Configuration](#dynamic-configuration)
    3. [Data Masking](#data-masking)
-7. [Configuration](#configuration)
+9. [Configuration](#configuration)
    1. [Server](#server-configuration)
    2. [Remote Proxy](#remote-proxy-configuration)
    3. [File Proxy](#file-proxy-configuration)
    4. [Driver](#driver-configuration)
    5. [Connection Pooling](#connection-pooling-configuration)
-8. [Unsupported JDBC Methods](#unsupported-jdbc-methods)
-9. [Technical Support](#technical-support)
-10. [Request A New Feature Or File A Bug](#request-a-new-feature-or-file-a-bug)
-11. [Discussions And Announcements](#discussions-and-announcements)
-12. [Documentation For Older Versions](#documentation-for-older-versions)
+10. [Unsupported JDBC Methods](#unsupported-jdbc-methods)
+11. [Technical Support](#technical-support)
+12. [Request A New Feature Or File A Bug](#request-a-new-feature-or-file-a-bug)
+13. [Discussions And Announcements](#discussions-and-announcements)
+14. [Documentation For Older Versions](#documentation-for-older-versions)
     1. [1.1.0](1-1-0/README.md)
     2. [1.0.0](1-0-0/README.md)
 
@@ -53,7 +55,7 @@ timing and logging etc.
 
 With the rise of many client side and middleware technologies providing features that cut across different database 
 systems and applications e.g. connection pooling, caching, load balancing, failover, connection timeout, transaction 
-isolation, using secret managers to store database credentials, user access management etc. There is a growing list of 
+isolation, using secret managers to store database credentials, user access management etc., there is a growing list of 
 aspects you end up duplicating via configuration and installation that is decentralized, we strongly believe tools like 
 Flona are stepping up to provide a rather centralized approach that is database agnostic, could be for a single team, 
 department, or an entire organization.
@@ -64,6 +66,30 @@ Note: Currently, only a JDBC driver is available for Flona. It can be used by an
 languages in the Java family. Python users can also use it via 
 [this python JDBC adapter](https://pypi.org/project/JayDeBeApi). We will be working on drivers for other languages in 
 the future.
+
+# Why Flona? (Value Proposition)
+Modern architectures often struggle with fragmented database connectivity, connection exhaustion from microservice fleets, and complex credential rotation workflows. Flona solves these challenges by providing a unified, database-agnostic proxy layer with key architectural advantages:
+
+- **Universal Database Engine Independence**: Flona works with any relational database providing a standard JDBC driver (PostgreSQL, MySQL, Oracle, Microsoft SQL Server, DB2, Snowflake, ClickHouse, etc.) without requiring engine-specific proxy infrastructure.
+- **Zero-Downtime Credential Rotation**: Dynamically reload database credentials and connection parameters at runtime within seconds, eliminating application restarts and connection pool resets.
+- **Dual Deployment Flexibility**:
+  - *Embedded Forward Proxy (File Proxy)*: Runs 100% within the client application JVM with zero network latency overhead, perfect for microservices and modular applications.
+  - *Centralized Reverse Proxy (Remote Proxy)*: Deploys as a Type 3 network JDBC server to centrally govern access, pool physical connections, and enforce policies across multiple client applications.
+- **Cross-Database Data Masking**: Centrally define and enforce application-level PII masking rules (head, tail, regex, indices) uniformly across heterogeneous database vendors.
+- **Logical Topologies & Infrastructure Decoupling**: Applications reference logical names (e.g., `jdbc:flona://mysql-prod`) instead of hardcoding physical endpoints, decoupling application code from underlying infrastructure migrations and failovers.
+- **Shared Connection Consolidation**: Eliminate database connection saturation by sharing global connection pools among dozens of microservices.
+
+# Comparison Matrix
+
+| Feature / Capability | Flona | Wire Proxies (PgBouncer / ProxySQL) | Cloud Proxies (AWS RDS Proxy) | Traditional Direct JDBC |
+| :--- | :--- | :--- | :--- | :--- |
+| **Database Engine Agnostic** | ✅ Any JDBC-compliant database (PostgreSQL, MySQL, Oracle, SQL Server, etc.) | ❌ Single-engine specific (Postgres-only or MySQL-only) | ❌ Restricted to AWS Aurora / RDS engines | ✅ Dependent on individual vendor drivers |
+| **Zero-Downtime Credential Rotation** | ✅ Dynamic runtime hot-reload without application restarts | ⚠️ Requires proxy config reload | ⚠️ Managed via AWS Secrets Manager / IAM | ❌ Requires application restart or complex data source resets |
+| **In-JVM (Forward Proxy) Mode** | ✅ Embedded with zero network latency overhead | ❌ Separate daemon / network hop required | ❌ Cloud-only managed service | ✅ Direct in-JVM connection |
+| **Centralized (Reverse Proxy) Mode** | ✅ Centralized Type 3 network proxy server | ✅ Centralized wire proxy daemon | ✅ Centralized cloud proxy | ❌ Not available (strictly decentralized) |
+| **Cross-DB Data Masking** | ✅ Configurable at client driver or remote server level | ❌ Limited or requires custom database plugins | ❌ Not supported | ❌ Custom application logic required |
+| **Logical Connection Routing** | ✅ Logical names (`jdbc:flona://mysql-prod`) | ⚠️ Connection routing / aliases | ⚠️ Endpoint-based routing | ❌ Hardcoded host, port, and credentials |
+| **Deployment Freedom** | ✅ Anywhere (On-Prem, Hybrid, Any Cloud, Kubernetes) | ✅ Self-hosted | ❌ AWS infrastructure lock-in | ✅ Anywhere |
 
 # Features Overview
 The features provided by Flona are not new by any stretch, many of them are generally provided by existing technologies 

@@ -4,32 +4,37 @@
 1. [Overview](#overview)
 2. [Why Flona? (Value Proposition)](#why-flona-value-proposition)
 3. [Comparison Matrix](#comparison-matrix)
-4. [Motivation](motivation/README.md)
-5. [Features Overview](#features-overview)
-6. [Getting Started](#getting-started)
+4. [Solutions & Use Cases](solutions/README.md)
+   1. [DevOps & SRE: Zero-Downtime Credential Rotation](solutions/README.md#1-devops--sre-zero-downtime-credential--configuration-rotation)
+   2. [SecOps & Compliance: Centralized Cross-DB Data Masking](solutions/README.md#2-secops--compliance-centralized-cross-db-pii-data-masking)
+   3. [Cloud & Enterprise Architects: Connection Consolidation](solutions/README.md#3-cloud--enterprise-architects-global-connection-consolidation)
+   4. [Developers & Modernization: Decoupled Logical Topologies](solutions/README.md#4-developers--modernization-decoupled-logical-topologies)
+5. [Motivation](motivation/README.md)
+6. [Features Overview](#features-overview)
+7. [Getting Started](#getting-started)
    1. [Server Installation](#server-installation)
       1. [Manual (With Example)](#manual)
       2. [With Docker](#with-docker)
    2. [Client Setup](#client-setup)
-7. [Proxy Implementations](#proxy-implementations)
+8. [Proxy Implementations](#proxy-implementations)
    1. [Proxy Overview](#proxy-overview)
    2. [Remote](#remote-proxy)
    3. [File](#file-proxy)
-8. [Features](#features)
+9. [Features](#features)
    1. [Connection Pooling](#connection-pooling)
    2. [Dynamic Configuration](#dynamic-configuration)
    3. [Data Masking](#data-masking)
-9. [Configuration](#configuration)
+10. [Configuration](#configuration)
    1. [Server](#server-configuration)
    2. [Remote Proxy](#remote-proxy-configuration)
    3. [File Proxy](#file-proxy-configuration)
    4. [Driver](#driver-configuration)
    5. [Connection Pooling](#connection-pooling-configuration)
-10. [Unsupported JDBC Methods](#unsupported-jdbc-methods)
-11. [Technical Support](#technical-support)
-12. [Request A New Feature Or File A Bug](#request-a-new-feature-or-file-a-bug)
-13. [Discussions And Announcements](#discussions-and-announcements)
-14. [Documentation For Older Versions](#documentation-for-older-versions)
+11. [Unsupported JDBC Methods](#unsupported-jdbc-methods)
+12. [Technical Support](#technical-support)
+13. [Request A New Feature Or File A Bug](#request-a-new-feature-or-file-a-bug)
+14. [Discussions And Announcements](#discussions-and-announcements)
+15. [Documentation For Older Versions](#documentation-for-older-versions)
     1. [1.1.0](1-1-0/README.md)
     2. [1.0.0](1-0-0/README.md)
 
@@ -90,6 +95,17 @@ Modern architectures often struggle with fragmented database connectivity, conne
 | **Cross-DB Data Masking** | ✅ Configurable at client driver or remote server level | ❌ Limited or requires custom database plugins | ❌ Not supported | ❌ Custom application logic required |
 | **Logical Connection Routing** | ✅ Logical names (`jdbc:flona://mysql-prod`) | ⚠️ Connection routing / aliases | ⚠️ Endpoint-based routing | ❌ Hardcoded host, port, and credentials |
 | **Deployment Freedom** | ✅ Anywhere (On-Prem, Hybrid, Any Cloud, Kubernetes) | ✅ Self-hosted | ❌ AWS infrastructure lock-in | ✅ Anywhere |
+
+# Solutions & Use Cases by Persona
+Flona addresses distinct operational and engineering challenges across teams:
+
+- **[DevOps & SRE: Zero-Downtime Credential Rotation](solutions/README.md#1-devops--sre-zero-downtime-credential--configuration-rotation)**: Automate credential and connection rotation at runtime without restarting application JVMs.
+- **[SecOps & Compliance: Centralized Cross-DB Data Masking](solutions/README.md#2-secops--compliance-centralized-cross-db-pii-data-masking)**: Enforce uniform PII data masking rules across heterogeneous databases without altering SQL queries.
+- **[Cloud & Enterprise Architects: Connection Consolidation](solutions/README.md#3-cloud--enterprise-architects-global-connection-consolidation)**: Eliminate database connection exhaustion by multiplexing microservice pools into a shared global pool.
+- **[Developers & Modernization: Decoupled Logical Topologies](solutions/README.md#4-developers--modernization-decoupled-logical-topologies)**: Abstract physical database endpoints into stable logical names (`jdbc:flona://sales-db`).
+
+> [!TIP]
+> For complete architectural diagrams, problem breakdowns, and step-by-step recipes, see our comprehensive **[Solutions & Use Cases Guide](solutions/README.md)**.
 
 # Features Overview
 The features provided by Flona are not new by any stretch, many of them are generally provided by existing technologies 

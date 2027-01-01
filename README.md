@@ -86,15 +86,15 @@ Modern architectures often struggle with fragmented database connectivity, conne
 
 # Comparison Matrix
 
-| Feature / Capability | Flona | Wire Proxies (PgBouncer / ProxySQL) | Cloud Proxies (AWS RDS Proxy) | Traditional Direct JDBC |
+| <small>Feature / Capability</small> | <small>Flona</small> | <small>Wire Proxies (PgBouncer / ProxySQL)</small> | <small>Cloud Proxies (AWS RDS Proxy)</small> | <small>Traditional Direct JDBC</small> |
 | :--- | :--- | :--- | :--- | :--- |
-| **Database Engine Agnostic** | ✅ Any JDBC-compliant database (PostgreSQL, MySQL, Oracle, SQL Server, etc.) | ❌ Single-engine specific (Postgres-only or MySQL-only) | ❌ Restricted to AWS Aurora / RDS engines | ✅ Dependent on individual vendor drivers |
-| **Zero-Downtime Credential Rotation** | ✅ Dynamic runtime hot-reload without application restarts | ⚠️ Requires proxy config reload | ⚠️ Managed via AWS Secrets Manager / IAM | ❌ Requires application restart or complex data source resets |
-| **In-JVM (Forward Proxy) Mode** | ✅ Embedded with zero network latency overhead | ❌ Separate daemon / network hop required | ❌ Cloud-only managed service | ✅ Direct in-JVM connection |
-| **Centralized (Reverse Proxy) Mode** | ✅ Centralized Type 3 network proxy server | ✅ Centralized wire proxy daemon | ✅ Centralized cloud proxy | ❌ Not available (strictly decentralized) |
-| **Cross-DB Data Masking** | ✅ Configurable at client driver or remote server level | ❌ Limited or requires custom database plugins | ❌ Not supported | ❌ Custom application logic required |
-| **Logical Connection Routing** | ✅ Logical names (`jdbc:flona://mysql-prod`) | ⚠️ Connection routing / aliases | ⚠️ Endpoint-based routing | ❌ Hardcoded host, port, and credentials |
-| **Deployment Freedom** | ✅ Anywhere (On-Prem, Hybrid, Any Cloud, Kubernetes) | ✅ Self-hosted | ❌ AWS infrastructure lock-in | ✅ Anywhere |
+| <small><strong>Database Engine Agnostic</strong></small> | <small>✅ Any JDBC-compliant database (PostgreSQL, MySQL, Oracle, SQL Server, etc.)</small> | <small>❌ Single-engine specific (Postgres-only or MySQL-only)</small> | <small>❌ Restricted to AWS Aurora / RDS engines</small> | <small>✅ Dependent on individual vendor drivers</small> |
+| <small><strong>Zero-Downtime Credential Rotation</strong></small> | <small>✅ Dynamic runtime hot-reload without application restarts</small> | <small>⚠️ Requires proxy config reload</small> | <small>⚠️ Managed via AWS Secrets Manager / IAM</small> | <small>❌ Requires application restart or complex data source resets</small> |
+| <small><strong>In-JVM (Forward Proxy) Mode</strong></small> | <small>✅ Embedded with zero network latency overhead</small> | <small>❌ Separate daemon / network hop required</small> | <small>❌ Cloud-only managed service</small> | <small>✅ Direct in-JVM connection</small> |
+| <small><strong>Centralized (Reverse Proxy) Mode</strong></small> | <small>✅ Centralized Type 3 network proxy server</small> | <small>✅ Centralized wire proxy daemon</small> | <small>✅ Centralized cloud proxy</small> | <small>❌ Not available (strictly decentralized)</small> |
+| <small><strong>Cross-DB Data Masking</strong></small> | <small>✅ Configurable at client driver or remote server level</small> | <small>❌ Limited or requires custom database plugins</small> | <small>❌ Not supported</small> | <small>❌ Custom application logic required</small> |
+| <small><strong>Logical Connection Routing</strong></small> | <small>✅ Logical names (`jdbc:flona://mysql-prod`)</small> | <small>⚠️ Connection routing / aliases</small> | <small>⚠️ Endpoint-based routing</small> | <small>❌ Hardcoded host, port, and credentials</small> |
+| <small><strong>Deployment Freedom</strong></small> | <small>✅ Anywhere (On-Prem, Hybrid, Any Cloud, Kubernetes)</small> | <small>✅ Self-hosted</small> | <small>❌ AWS infrastructure lock-in</small> | <small>✅ Anywhere</small> |
 
 # Solutions & Use Cases by Persona
 Flona addresses distinct operational and engineering challenges across teams:
